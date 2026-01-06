@@ -1,0 +1,22 @@
+# Git and Docker metadata
+.git
+.gitignore
+.dockerignore
+
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+build/
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables
+.env*.local
+.env

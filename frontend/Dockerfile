@@ -1,16 +1,20 @@
-FROM node:18-alpine
+FROM node:18-slim
 
 WORKDIR /app
 
+# Copy dependency definitions
 COPY package.json package-lock.json* ./
 
 # Install dependencies
-RUN npm install
+# Using npm install because package-lock.json is not present
+# Install dependencies with verbose logging to debug hangs
+RUN npm config set registry https://registry.npmjs.org/
+RUN npm install --verbose
 
-# Copy source
+# Copy source code
 COPY . .
 
-# Build (optional for dev, but good for verifying)
+# Build step (optional for dev, but ensures everything is correct)
 # RUN npm run build
 
 # Expose port
